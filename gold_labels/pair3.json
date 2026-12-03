@@ -1,0 +1,21 @@
+{
+  "pair_id": "khan-pair3",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Emergent Abilities of Large Language Models",
+    "authors": "Jason Wei, Yi Tay, Rishi Bommasani, Colin Raffel, Barret Zoph, Sebastian Borgeaud, Dani Yogatama, Maarten Bosma, Denny Zhou, Donald Metzler, Ed H. Chi, Tatsunori Hashimoto, Oriol Vinyals, Percy Liang, Jeff Dean, and William Fedus",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/abs/2206.07682"
+  },
+  "paper_b": {
+    "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+    "authors": "Rylan Schaeffer, Brando Miranda, and Sanmi Koyejo",
+    "year": 2023,
+    "doi_or_url": "https://doi.org/10.52202/075280-2425"
+  },
+  "conflicting_claim": "Abrupt gains on some language-model benchmarks indicate abilities that emerge unpredictably with scale.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 3 and Fig. 2A–H depict above-chance transitions in eight few-shot tasks. Section 5.1 and Appendix A discuss partial credit and smooth cross-entropy improvements below downstream thresholds.",
+  "evidence_b": "Section 3.2 and Fig. 3: on the same arithmetic outputs, discontinuous accuracy gives a sharp transition while token edit distance changes more smoothly.",
+  "explanation": "Wei et al. use sharp transitions in downstream scores as evidence for emergence and acknowledge that metric choice can matter. Schaeffer et al. show that rescoring fixed outputs with a partial-credit metric smooths some apparent jumps. Their comparison challenges the interpretation of those curves for the tested tasks and model families."
+}

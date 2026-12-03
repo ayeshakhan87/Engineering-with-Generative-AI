@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Detecting Scientific Conflicts with Prompting — Draft</title>
+<style>
+@page {size:A4; margin:17mm}
+body {font:11pt/1.35 Arial,sans-serif;color:#14202b;margin:0}
+article+article {break-before:page}
+h1 {font-size:23pt;margin:0 0 7mm}
+h2 {font-size:15pt;margin:5mm 0 2mm}
+p {margin:0 0 3mm}
+table {border-collapse:collapse;width:100%;margin-bottom:5mm}
+th,td {padding:2mm;text-align:left;border-bottom:1px solid #aeb8bf}
+.prompt {background:#f1f4f6;padding:3mm}
+</style>
+<article>
+<p>Engineering with Generative AI · Assignment 1 · Ayesha Khan</p>
+<h1>Detecting Scientific Conflicts with Prompting</h1>
+<p><strong>Draft.</strong> Results and the failure analysis are pending a model run.</p>
+<h2>Paper selection and evidence</h2>
+<p>The three pairs come from the approved assignment shortlist. Two are explicit replication attempts. The third is a benchmark reanalysis that tests a different explanation for the original finding.</p>
+<p><strong>1. Power posing.</strong> Carney et al. (2010), Results and Figs. 3–4, report more risk taking and changes in testosterone and cortisol after high-power poses. Ranehill et al. (2015), Results and Fig. 1, use a larger, experimenter-blind conceptual replication (200 vs. 42 participants) and find no significant effects on the same physiological and financial outcomes. Both report higher self-rated power.</p>
+<p><strong>2. Literary fiction and theory of mind.</strong> Kidd and Castano (2013), Tables 1–2, report higher immediate Reading the Mind in the Eyes Test scores after literary fiction. Panero et al. (2016), Analyses and Results, do not reproduce the advantage in a three-group replication. Their association between lifetime fiction exposure and test scores concerns a different question from the one-passage intervention.</p>
+<p><strong>3. Emergent abilities.</strong> Wei et al. (2022), Fig. 2, describe apparent abrupt gains with model scale. Schaeffer et al. (2023), Fig. 3, score the same arithmetic outputs with accuracy and token edit distance and obtain differently shaped scaling curves. The methodological disagreement concerns what the curves establish about emergence.</p>
+<h2>Prompts</h2>
+<p class="prompt"><strong>Zero-shot.</strong> Identify the main scientific disagreement between Paper A and Paper B.</p>
+<p class="prompt"><strong>Structured.</strong> Identify the shared research question. Compare what Paper A and Paper B each report about that question. Check whether their outcomes, populations, methods, or metrics differ. Distinguish shared findings from the actual disagreement. Choose the most specific applicable conflict type and explain the evidence and scope.</p>
+<p>Both prompts append the same labeled paper texts, request a JSON object with the disputed claim, category, and a two-to-four-sentence explanation, and offer the six assignment categories. Five inputs are abstracts. Ranehill et al. provide a pre-Method summary in place of a labeled abstract.</p>
+</article>
+<article>
+<h2>Results</h2>
+<table>
+<thead><tr><th>Pair</th><th>Strategy</th><th>Type correct</th><th>Claim correct</th><th>Quality / 5</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Zero-shot</td><td>Pending</td><td>Pending</td><td>Pending</td></tr>
+<tr><td>1</td><td>Structured</td><td>Pending</td><td>Pending</td><td>Pending</td></tr>
+<tr><td>2</td><td>Zero-shot</td><td>Pending</td><td>Pending</td><td>Pending</td></tr>
+<tr><td>2</td><td>Structured</td><td>Pending</td><td>Pending</td><td>Pending</td></tr>
+<tr><td>3</td><td>Zero-shot</td><td>Pending</td><td>Pending</td><td>Pending</td></tr>
+<tr><td>3</td><td>Structured</td><td>Pending</td><td>Pending</td><td>Pending</td></tr>
+</tbody>
+</table>
+<h2>Failure analysis</h2>
+<p>Pending an observed model response.</p>
+<h2>What the short passages leave out</h2>
+<p>The passages identify the high-level contrasts, but full-text evidence establishes their scope. Pair 1 needs the outcome-specific estimates, experimental procedures, and the directly comparable gain-domain choice. Pair 2 needs the test-specific experiment results, contrasts, and the treatment of variability across texts and studies. Pair 3 needs the curves for the same outputs scored under multiple metrics and Wei et al.’s own discussion of metric effects in Section 5.1 and Appendix A. These are concrete retrieval targets for Assignment 2.</p>
+<h2>AI and software use</h2>
+<p>OpenAI Codex extracted and reviewed paper text, drafted the gold labels and report, and wrote the Python experiment and evaluation code. Poppler extracted the PDF text. The reference answers require the author’s review before submission.</p>
+</article>

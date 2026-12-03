@@ -1,0 +1,7 @@
+Research_papers/
+Assignment_1_Prompting (1).pdf
+email.txt
+__pycache__/
+.venv/
+.env
+*.gguf

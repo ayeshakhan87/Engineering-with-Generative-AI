@@ -1,0 +1,21 @@
+{
+  "pair_id": "khan-pair2",
+  "domain": "psychology",
+  "paper_a": {
+    "title": "Reading Literary Fiction Improves Theory of Mind",
+    "authors": "David Comer Kidd and Emanuele Castano",
+    "year": 2013,
+    "doi_or_url": "https://doi.org/10.1126/science.1239918"
+  },
+  "paper_b": {
+    "title": "Does Reading a Single Passage of Literary Fiction Really Improve Theory of Mind? An Attempt at Replication",
+    "authors": "Maria Eugenia Panero, Deena Skolnick Weisberg, Jessica Black, Thalia R. Goldstein, Jennifer L. Barnes, Hiram Brownell, and Ellen Winner",
+    "year": 2016,
+    "doi_or_url": "https://doi.org/10.1037/pspa0000064"
+  },
+  "conflicting_claim": "Brief exposure to literary fiction immediately improves Reading the Mind in the Eyes Test (RMET) performance relative to comparison conditions.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Experiments 2–5, Tables 1–2: literary fiction produced higher RMET performance in the reported comparisons with popular fiction and, where tested, no reading.",
+  "evidence_b": "Analyses and Results, Figures 1–2: mixed models showed no significant literary-fiction advantage over popular fiction, nonfiction, or no reading. The no-reading contrast was p = .775.",
+  "explanation": "Kidd and Castano reported an immediate RMET advantage after literary fiction. Panero et al. did not reproduce that advantage across three research groups. Lifetime fiction exposure predicted RMET scores in the replication, an association distinct from the short-term experimental effect."
+}
