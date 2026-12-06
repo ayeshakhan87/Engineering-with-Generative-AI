@@ -1,1 +1,27 @@
-Identify the shared research question. Compare what Paper A and Paper B each report about that question. Check whether their outcomes, populations, methods, or metrics differ. Distinguish shared findings from the actual disagreement. Choose the most specific applicable conflict type and explain the evidence and scope.
+Using only the supplied texts, identify the main scientific disagreement between Paper A and Paper B. Before writing your answer:
+
+1. Identify the research question the papers address and note any differences in scope.
+2. Compare the claims, methods, and findings reported by each paper.
+3. Consider which reported differences could explain the disagreement. Distinguish possible reasons from established findings.
+4. Choose the most specific conflict category supported by the comparison and explain the main disagreement.
+
+Choose one conflict category when the evidence supports a disagreement:
+- contradictory_results: opposing findings on the same research question
+- methodological_disagreement: differences in methods, data, or experimental setup lead to different conclusions
+- replication_failure: a later study attempts to reproduce an earlier result and does not
+- definition_scope_mismatch: different definitions, populations, or conditions explain the apparent conflict
+- effect_size_disagreement: effects in the same direction differ substantially in magnitude
+- outdated_information: newer evidence challenges an earlier claim
+
+Return only one valid JSON object with exactly these three keys, without Markdown or extra text:
+{
+  "conflicting_claim": "...",
+  "conflict_type": "...",
+  "explanation": "..."
+}
+
+Write the explanation in two to four sentences. If the supplied texts do not establish a scientific disagreement, use JSON null for both "conflicting_claim" and "conflict_type" and explain in two to four sentences what the texts establish and what is missing.
+
+Paper texts:
+
+{{paper_texts}}

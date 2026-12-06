@@ -1,37 +1,54 @@
-# Detecting scientific conflicts with prompting
+# Detecting Scientific Conflicts with Prompting
 
-Assignment 1 of Engineering with Generative AI (winter semester 2026/27). The experiment compares direct zero-shot prompting and a structured comparison on three approved scientific paper pairs.
+This Python project compares two prompting strategies across three scientific paper pairs. The gold labels are the references for later evaluation.
 
-## Inputs
+| Folder | Purpose |
+| --- | --- |
+| `papers/pair1/`, `papers/pair2/`, `papers/pair3/` | The source PDFs, kept locally. |
+| `gold_labels/` | Manually reviewed reference answers for evaluation. |
+| `inputs/` | The paper text shared by both strategies. |
+| `prompts/` | The zero-shot and structured templates. |
+| `outputs/` | Model responses and run metadata. |
+| `evaluation/` | Final scores, analysis, and evidence-reference errata. |
 
-Use Python 3.10+ and Poppler's `pdftotext`. Put the six local PDFs in `Research_papers/` with filename prefixes `1A - `, `1B - `, through `3B - `. The DOI or source link, full authorship, and evidence locators are in `gold_labels/`. The project excludes the downloaded PDFs and email from Git.
+## Configure and run
 
-The runner extracts the abstracts for five papers and the summary paragraphs preceding the Method section of Ranehill et al., which has no separately labeled abstract. Both strategies use the same normalized passages for a given pair. The runner sends the passage and prompt only. The evaluator reads the gold labels separately.
+From the repository root in PowerShell, create a virtual environment and install the dependencies. The recorded run used Python 3.15.2. If the environment already exists, skip its creation. Copy the configuration template only if you do not already have a local `.env` file.
 
-```text
-python run.py --check-inputs
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-If Poppler is outside PATH, add `--pdftotext "C:/path/to/pdftotext.exe"`.
+Open `.env` and set `OPENAI_API_KEY` to your own provider credential and `OPENAI_MODEL` to the exact model ID available to your account. Prefer a versioned model ID when your provider offers one. Set `OPENAI_BASE_URL` to the provider's OpenAI-compatible base URL (typically ending in `/v1`). The default is `https://api.openai.com/v1`. The provider must support Chat Completions with text input and output. Environment variables already set in your shell take precedence over `.env`. Git ignores `.env`.
 
-## Run the experiment
+To reproduce the recorded run, set `OPENAI_MODEL=openai/gpt-oss-20b` and `OPENAI_BASE_URL=https://api.groq.com/openai/v1` in the repository-root `.env`. Use your own Groq API key as `OPENAI_API_KEY`. To try another compatible provider, change all three values to that provider's settings.
 
-Serve an instruction-tuned model on an OpenAI-compatible chat-completions endpoint that accepts JSON-object mode. For example, start a local llama.cpp server with `llama-server -m model.gguf --alias conflict-model -c 4096 --port 8080`. Use the same model for all six calls.
+After following the output-preservation instructions below, run:
 
-```text
-python run.py --model conflict-model --output-dir outputs
+```powershell
+.\.venv\Scripts\python.exe main.py
 ```
 
-Set `--base-url` for a different endpoint and set `OPENAI_API_KEY` in the environment if needed. The runner requests temperature zero and saves the parsed response for each pair and strategy. It records malformed replies with an `.invalid.txt` suffix. Use a fresh output directory for each run and record the precise model, version, quantization (if applicable), and runtime alongside the scores.
+## Outputs and reproducibility
 
-## Evaluate
+For each pair the runner sends the same prepared paper text with each template. It saves valid responses verbatim as `outputs/pair1_zero_shot.json`, `outputs/pair1_structured.json`, and the corresponding filenames for pairs 2 and 3. Responses that fail JSON or field validation are saved verbatim as `.invalid.txt` files. API failures are reported in the terminal and recorded separately in `outputs/run_metadata.json`. A run with any failures exits with status 1.
 
-Fill the six rows in `ratings.csv` using the reference answers and the actual model responses. Mark the claim `yes` if it identifies the same disputed outcome and direction as the reference. Rate explanations from 1 to 5: 1 is wrong, 2 has a major error, 3 captures the contrast with a material omission, 4 gives a correct comparison with a minor omission, and 5 is as informative and precise as the reference. Record the reasoning in the notes column. Run:
+The metadata records the requested model, the response model reported by the provider, generation settings, and each request's outcome. Both strategies use provider defaults for optional generation parameters such as temperature and token limits. Exact model responses may vary between runs. The submitted run metadata also records the provider and API base URL. To reproduce the run, use a separate clone and move its saved run files out of `outputs/` before running `main.py`. The runner refuses to overwrite an existing run. Keep the submitted copy of the original results intact.
 
-```text
-python evaluate.py --outputs outputs
-```
+## Prepared input texts
 
-Conflict type is scored by exact category match. Document one observed error with the model's wording, the relevant source evidence, and a plausible explanation. Missing or invalid responses are recorded separately from scientific errors.
+Each file in `inputs/` contains the original abstract for each paper in its pair, with titles and publication years. Ranehill et al. (2015) has no separate abstract, so `inputs/pair1.txt` uses and labels the two opening paragraphs before Method.
 
-The three gold labels are AI-assisted drafts for student review. The local project currently has no scored model runs.
+## Source papers
+
+The full articles are available at these direct PDF links. The runner uses the included `inputs/` files. Download the PDFs for source verification or later assignments.
+
+| Pair | Paper A | Paper B |
+| --- | --- | --- |
+| 1 | [Carney et al. (2010)](https://www.bu.edu/wgs/files/2014/12/Carney-et-al.-2010-PowerPosingAffectsNeuroendocrineHormones.pdf) | [Ranehill et al. (2015)](https://www.zne.uzh.ch/dam/jcr%3Ae5fc4c3c-d50e-4aa9-96ab-4389e426d20d/%20Psychological%20Science-2015-Ranehill-0956797614553946.pdf) |
+| 2 | [Kidd and Castano (2013)](https://www.emanuelecastano.org/wp-content/uploads/2015/12/KiddCastano2013.pdf) | [Panero et al. (2016)](https://gwern.net/doc/culture/2016-panero.pdf) |
+| 3 | [Wei et al. (2022)](https://arxiv.org/pdf/2206.07682) | [Schaeffer et al. (2023)](https://papers.neurips.cc/paper_files/paper/2023/file/adc98a266f45005c403b8311ca7e8bd7-Paper-Conference.pdf) |
+
+The final deliverables are the [two-page report](assignment_1_report.pdf), [final scores](evaluation/results.csv), [evaluation analysis](evaluation/analysis.md), and [evidence-reference errata](evaluation/gold_label_errata.md).

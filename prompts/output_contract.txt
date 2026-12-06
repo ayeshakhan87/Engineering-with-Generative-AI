@@ -1,3 +1,0 @@
-Return one JSON object with exactly three string fields: conflicting_claim, conflict_type, explanation. Explain the disagreement in two to four sentences. Use only the supplied texts.
-
-Choose one conflict_type: contradictory_results, methodological_disagreement, replication_failure, definition_scope_mismatch, effect_size_disagreement, outdated_information.

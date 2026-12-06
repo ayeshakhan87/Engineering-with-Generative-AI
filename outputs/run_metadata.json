@@ -1,0 +1,46 @@
+{
+  "requested_model": "openai/gpt-oss-20b",
+  "endpoint": "chat.completions",
+  "generation_settings": {},
+  "generation_defaults": "Optional generation parameters are left to the provider.",
+  "responses": [
+    {
+      "request": "pair1_zero_shot",
+      "response_model": "openai/gpt-oss-20b",
+      "status": "valid",
+      "file": "pair1_zero_shot.json"
+    },
+    {
+      "request": "pair1_structured",
+      "response_model": "openai/gpt-oss-20b",
+      "status": "valid",
+      "file": "pair1_structured.json"
+    },
+    {
+      "request": "pair2_zero_shot",
+      "response_model": "openai/gpt-oss-20b",
+      "status": "valid",
+      "file": "pair2_zero_shot.json"
+    },
+    {
+      "request": "pair2_structured",
+      "response_model": "openai/gpt-oss-20b",
+      "status": "valid",
+      "file": "pair2_structured.json"
+    },
+    {
+      "request": "pair3_zero_shot",
+      "response_model": "openai/gpt-oss-20b",
+      "status": "valid",
+      "file": "pair3_zero_shot.json"
+    },
+    {
+      "request": "pair3_structured",
+      "response_model": "openai/gpt-oss-20b",
+      "status": "valid",
+      "file": "pair3_structured.json"
+    }
+  ],
+  "provider": "Groq",
+  "api_base_url": "https://api.groq.com/openai/v1"
+}

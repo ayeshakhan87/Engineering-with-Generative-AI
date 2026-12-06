@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Paper A asserts that large language models possess genuine, unpredictable emergent abilities that appear only at larger scales; Paper B argues that the apparent emergence is an artifact of metric choice and that, with appropriate metrics or improved statistics, such abilities do not exist.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A treats sharp, non‑linear jumps in performance as evidence of emergent capabilities, whereas Paper B shows that these jumps arise from discontinuous or nonlinear metrics. When linear or continuous metrics are used, Paper B finds smooth, predictable scaling, suggesting the earlier observed emergence is not a fundamental property of model size."
+}

@@ -1,7 +1,22 @@
+# Local assignment materials
+papers/**/*.pdf
 Research_papers/
 Assignment_1_Prompting (1).pdf
 email.txt
-__pycache__/
-.venv/
-.env
 *.gguf
+
+# Virtual environments and local settings
+.venv/
+venv/
+.env
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+.vs/
